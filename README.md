@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique en React et TypeScript : un catalogue de produits, une recherche, un filtre par catégorie et un panier avec total.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison avec l'atelier 1
+
+### 1. Combien de fois écriviez-vous `afficherPanier()` ou `afficherCatalogue()` ?
+
+Dans l'atelier 1 :
+
+- `afficherPanier()` : 7 fois
+- `afficherCatalogue()` : 3 fois
+
+Dans l'atelier 2 :
+
+- `afficherPanier()` : 0 fois
+- `afficherCatalogue()` : 0 fois
+
+### 2. Quels fichiers sont identiques dans les deux ateliers, et pourquoi ?
+
+`types.ts`, `catalogue.ts`, `outils.ts` et `panier.ts` sont repris tels quels, ainsi que le style (`style.css` de l'atelier 1, devenu `index.css`, avec une seule ligne ajoutée pour les boutons du panier).
+
+Parce qu'ils ne fonctionnent sans modification et ne contiennent aucun `document` ni `createElement` : ce sont des données et des calculs en TypeScript pur. Dans l'atelier 1, on avais séparé les calculs (`panier.ts`, `outils.ts`) de l'affichage (`main.ts`). Seul l'affichage a été réécrit avec React.
+
+### 3. Un avantage de React et une difficulté
+
+**Avantage** : l'écran se met à jour automatiquement quand l'état change. Je n'ai plus à penser à rappeler une fonction d'affichage après chaque modification, et il y a beaucoup moins de code pour construire la page, car le JSX décrit directement ce qu'on veut voir. Découper la page en petits composants rend aussi `App.tsx` plus facile à lire.
+
+**Difficulté** : faire descendre une fonction jusqu'au bon composant. L'état du panier est dans `App`, mais le bouton est dans `CarteProduit` : la fonction `ajouter` doit passer par `Catalogue`, et il faut ajouter la prop `onAjouter` dans chaque composant et dans chaque type. Il m'a aussi fallu comprendre qu'on ne stocke pas dans un état ce qu'on peut calculer (le total, les produits affichés).
